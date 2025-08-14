@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SMANSALS</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 1s ease-in-out;
+    min-height: 100vh;
+  }
+  nav {
+    background-color: rgba(30, 144, 255, 0.9);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+  }
+  ul.menu { list-style: none; display: flex; }
+  ul.menu li { margin-left: 20px; }
+  ul.menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  ul.menu li a:hover {
+    background-color: #63b3ed;
+    transform: translateY(-2px);
+  }
+  .menu-toggle { display: none; cursor: pointer; font-size: 26px; color: white; }
+
+  /* Konten tengah */
+  .content {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: rgba(255,255,255,0.85);
+    border-radius: 8px;
+    color: #333;
+    text-align: center;
+  }
+  .content h1 { font-size: 2em; }
+  .content p { font-size: 1.1em; }
+
+  /* Tombol WA */
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 80px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 28px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+
+  /* Tombol Chatbot */
+  .chatbot-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ff9800;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 26px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  .chatbot-float:hover { transform: scale(1.1); }
+
+  /* Responsif */
+  @media(max-width: 768px) {
+    .logo { font-size: 1.1em; }
+    .menu {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: #1e90ff;
+      flex-direction: column;
+      width: 200px;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+    .menu.show { display: flex; }
+    .menu li { margin: 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .menu li a { display: block; }
+    .menu-toggle { display: block; }
+    .content { margin: 20px; padding: 15px; }
+    .content h1 { font-size: 1.4em; }
+    .content p { font-size: 0.95em; }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo-container">
+      <div class="logo">DEEP LEARNING</div>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul class="menu" id="menu">
+      <li><a href="https://info.gtk.dikdasmen.go.id">INFO GTK</a></li>
+      <li><a href="https://guru.kemdikbud.go.id">RUANG GTK</a></li>
+      <li><a href="https://gtk.belajar.kemendikdasmen.go.id">SIMPKB</a></li>
+      <li><a href="https://m.facebook.com.search.pasifikus">KONTAK</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="content">
+  <h1>SMAN1 LEMBOR SELATAN</h1>
+  <p>SELAMAT DATANG. SALAM HANGAT BUAT KITA SEMUA TUHAN MEMBERKATI.</p>
+</div>
+
+<a href="https://wa.me/6281345164471" class="whatsapp-float" target="_blank" title="Hubungi via WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+       alt="WhatsApp" 
+       style="width: 60%; height: 60%;">
+</a>
+
+<a href="https://absen77.my.canva.site/aplikasi-berdasarkan-script" class="chatbot-float" target="_blank" title="Buka Chatbot">
+  🤖
+</a>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu');
+  menuToggle.addEventListener('click', () => {
+    menu.classList.toggle('show');
+  });
+
+  const backgrounds = [
+    "url('https://picsum.photos/id/1015/1920/1080')",
+    "url('https://picsum.photos/id/1016/1920/1080')",
+    "url('https://picsum.photos/id/1021/1920/1080')",
+    "url('https://picsum.photos/id/1039/1920/1080')"
+  ];
+  let bgIndex = 0;
+  function changeBackground() {
+    document.body.style.backgroundImage = backgrounds[bgIndex];
+    bgIndex = (bgIndex + 1) % backgrounds.length;
+  }
+  setInterval(changeBackground, 5000);
+  changeBackground();
+</script>
+
+</body>
+</html>
